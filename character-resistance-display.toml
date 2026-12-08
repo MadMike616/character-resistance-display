@@ -38,3 +38,5 @@ y = 1435
 x = 608
 y = 1517
 
+[iht]
+exclude = false

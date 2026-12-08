@@ -34,7 +34,8 @@ constexpr std::uint16_t BaseStatLayer = 0;
 constexpr std::size_t NativeWidgetRectOffset = 0x70;
 constexpr std::size_t NativeTextPointerOffset = 0x88;
 constexpr std::size_t NativeTextBufferBytes = 32;
-constexpr DWORD RefreshIntervalMs = 250;
+// Sample once per authoritative game frame instead of waiting a quarter second.
+constexpr DWORD RefreshIntervalMs = 40;
 
 constexpr std::array<std::uint8_t, 32> GetLocalDataContextExpected{
 	0x8B, 0x05, 0x2E, 0x84, 0x99, 0x02, 0xC3, 0xCC,
@@ -74,7 +75,7 @@ constexpr D2RL::PluginInfo PluginInfo{
 	.abiVersion = D2RL_PLUGIN_ABI_VERSION,
 	.id = "character-resistance-display",
 	.name = "Character Resistance Display",
-	.version = "1.1.11",
+	.version = "1.1.14",
 	.author = "MadMike",
 	.description = "Displays physical and magic resistance on the player and mercenary stat panels.",
 	.flags = D2RL::PluginFlags::Client | D2RL::PluginFlags::ModScopedOnly | D2RL::PluginFlags::NativeHooks,
@@ -1046,12 +1047,33 @@ auto FindMercenaryWidgets() noexcept -> bool {
 }
 
 auto ApplyRect(D2RL::Widgets::WidgetHandle handle, void* nativeWidget, const D2RL::Widgets::Rect& rect) noexcept -> bool {
+	// Compare the live native rectangle, rather than caching a borrowed widget.
+	// Recreated panels and external layout changes therefore still get updated.
+	if (NativeUiAvailable && nativeWidget != nullptr && GetNativeWidgetRect != nullptr) {
+		__try {
+			D2RL::Widgets::Rect reported{}, stored{};
+			if (GetNativeWidgetRect(nativeWidget, &reported) == &reported
+				&& reported.width > 0 && reported.height > 0
+				&& ReadNativeField(nativeWidget, NativeWidgetRectOffset, stored)
+				&& std::memcmp(&reported, &stored, sizeof(stored)) == 0
+				&& std::memcmp(&stored, &rect, sizeof(rect)) == 0) return true;
+		} __except (EXCEPTION_EXECUTE_HANDLER) {}
+	}
 	if (CanSetWidgetRect
 		&& WidgetApi->setWidgetRect(Context, handle, &rect) == D2RL::Widgets::Result::Success) return true;
 	return ApplyNativeRect(nativeWidget, rect);
 }
 
 auto ApplyText(D2RL::Widgets::WidgetHandle handle, void* nativeWidget, const char* text) noexcept -> bool {
+	if (NativeUiAvailable && nativeWidget != nullptr && text != nullptr) {
+		__try {
+			std::uintptr_t address{};
+			if (ReadNativeField(nativeWidget, NativeTextPointerOffset, address)
+				&& IsReadableRange(reinterpret_cast<const void*>(address), NativeTextBufferBytes)
+				&& BoundedTextLength(text, NativeTextBufferBytes) < NativeTextBufferBytes
+				&& std::strncmp(reinterpret_cast<const char*>(address), text, NativeTextBufferBytes) == 0) return true;
+		} __except (EXCEPTION_EXECUTE_HANDLER) {}
+	}
 	if (CanSetText && WidgetApi->setText(Context, handle, text) == D2RL::Widgets::Result::Success) return true;
 	return ApplyNativeText(nativeWidget, text);
 }

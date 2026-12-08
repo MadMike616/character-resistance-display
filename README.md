@@ -1,9 +1,9 @@
 # Character Resistance Display
 
-Current release: 1.1.11. Clarified first-launch configuration creation and included the asset ownership notice with the optional sprite package.
+Current release: **1.1.14**. Windows x64; **D2RLoader 1.4.1-beta / Plugin ABI 5**. Built with PluginSDK 0.5.0, pinned to `8d6bf3633554800f0f870d9ae84fc1935ce223a3`. Existing native byte/layout validation remains enabled.
 
 Character Resistance Display is a Windows x64 D2RLoader plugin for D2RLoader
-PluginSDK 0.4.0 / Plugin ABI 4. It reads Physical Resistance (stat 36) and
+PluginSDK 0.5.0 / Plugin ABI 5. It reads Physical Resistance (stat 36) and
 Magic Resistance (stat 37) from the player and mercenary units. It displays
 player values on the character sheet and the mercenary's own values on the
 desktop HD hireling panel. Physical Resistance displays up to 50%; Magic
@@ -101,8 +101,8 @@ match; if a read is unavailable, that panel shows `--`. On loaders whose
 WidgetService predates `setText` or `setWidgetRect`, it uses a
 signature-checked compatibility path for those operations. If the native UI
 fingerprints do not match, it leaves those operations untouched and logs the
-reason. The plugin was built with SDK 0.4.0 / ABI 4; use a D2RLoader build that
-supports ABI 4 and the widget/thread services it requires.
+reason. The plugin was built with SDK 0.5.0 / ABI 5; use a D2RLoader build that
+supports ABI 5 and the widget/thread services it requires.
 
 The plugin validates its native function signatures at runtime.
 
@@ -148,3 +148,12 @@ After successful first-run setup, the plugin records a completion token in its T
 Completion is recorded separately in `[installation.desktop]`, `[installation.mercenary]`, and `[installation.controller]`. Enabling a previously disabled panel runs setup for that panel only.
 
 To rerun setup intentionally, close the game and set `complete = false` in the relevant token section (`[installation.desktop]` by default).
+
+
+## Testing update 1.1.12
+
+Skips redundant text and rectangle updates after comparing the current validated native widget values. Built with the documented SDK 0.5.0 / Plugin ABI 5 interface. Native hook targets and expected-byte witnesses are unchanged. In-game verification is pending.
+
+## Optional redistribution credit
+
+If you redistribute this plugin or a modified version, credit to **MadMike** in your README or release description is appreciated. This credit is optional under the MIT License and is not an additional license condition. MIT's copyright and license notice requirements still apply.

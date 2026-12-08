@@ -6,11 +6,11 @@
 |---|---|
 | Plugin name | Character Resistance Display |
 | Plugin ID | character-resistance-display |
-| Release version | 1.1.11 |
-| Inventory updated | 2026-11-27 |
-| Source revision | v1.1.11 release source |
-| D2R build(s) audited | Not validated |
-| D2RLoader SDK / Plugin ABI | 0.4.0 / 4 |
+| Release version | 1.1.14 |
+| Inventory updated | 2026-12-08 |
+| Source revision | Release runtime/config SHA-256 40506df240f656a96d4ac6e7698522913c67bc2e96de2cfd05e5a896354bfdab |
+| D2R build(s) audited | D2R 3.4.95032 / loader-Core 1.4.1 read-only code capture; live feature retest pending |
+| D2RLoader SDK / Plugin ABI | SDK 0.5.0, ABI 5 |
 | Audit status | Complete |
 
 ## Scope and method
@@ -38,3 +38,12 @@ No hook-site changes from v0.1.9. The plugin declares NativeHooks, validates and
 Release 1.1.11 source review: TOML installation completion and configuration mirroring add no native hook, patch, vtable, or OS input-hook targets. Hook-site changes since the previous release: none. Startup completion was checked in the testing environment; the existing native validation limits above still apply.
 
 Release 1.1.11 review: no native hook, patch, vtable, or OS input/message hook targets changed. Existing validation limits remain applicable.
+
+2026-12-06 optimization refresh: Skips redundant text and rectangle updates after comparing the current validated native widget values. The interception-site table and native byte-contract sources were compared with the baseline and are unchanged. SDK 0.5.0 / ABI 5 retained by user decision. Live testing is pending.
+
+ABI 5 migration (2026-12-06): source-owned hook sites and expected-byte witnesses are retained from this plugin's own baseline. Rebuilt for D2RLoader 1.4.0-beta. Existing audit limitations remain; in-game verification is pending.
+
+2026-12-07 loader 1.4.1 repair: Refresh interval reduced from 250 ms to one authoritative game frame (40 ms), retaining queue/lifecycle guards and cached UI writes. No direct hook sites changed. In-game feature/lifecycle checks remain pending. Historical audit notes above describe their stated baseline, not new runtime validation.
+
+
+Release preparation 2026-12-08: verified against the authoritative repaired source. Native profiles, assembly adapters, interception addresses and expected byte contracts are unchanged. Only the normal-probability Release build is distributed.

@@ -1,7 +1,6 @@
-## Changes
+# Character Resistance Display 1.1.14
 
-- Clarified first-launch configuration creation and included the asset ownership notice with the optional sprite package.
+- Refresh physical and magical resistance values once per game frame instead of every 250 ms.
+- Retain cached UI writes and lifecycle guards.
 
-## Compatibility
-
-Windows x64; D2RLoader PluginSDK 0.4.0 / Plugin ABI 4. Existing native layout checks and previously documented testing limits remain applicable. This maintenance build has not been retested in-game.
+Windows x64; D2RLoader 1.4.1-beta, Plugin ABI 5. Preserve existing configuration and user data when updating.
