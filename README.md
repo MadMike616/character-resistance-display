@@ -115,7 +115,7 @@ separate directory, then configure this project with
 `D2RLPLUGIN_SDK_SOURCE_DIR` pointing to its 0.4.0 CMake source directory:
 
 ```powershell
-cmake -S . -B ../build-character-resistance-display -DD2RLPLUGIN_SDK_SOURCE_DIR="<path-to-PluginSDK-0.4.0>"
+cmake -S . -B ../build-character-resistance-display -DD2RLPLUGIN_SDK_SOURCE_DIR="<path-to-PluginSDK-0.5.0>"
 cmake --build ../build-character-resistance-display --config Release
 ```
 
